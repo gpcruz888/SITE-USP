@@ -1,349 +1,659 @@
-/* Masterclass 08.12 — GESTCORP ECA-USP: estilos escopados sobre o sistema visual da home. */
+/* Masterclass 08.12 — GESTCORP ECA-USP
+ * Direção visual editorial própria sobre a identidade Gestcorp (azul profundo, azul elétrico, laranja e Inter).
+ * Completamente escopado em .mc-* para não interferir na home institucional.
+ */
 
-.mc-hero {
-  position: relative;
-  z-index: 0;
-  background: var(--color-blue-deep);
-  overflow: hidden;
+.mc-page {
+  --mc-paper: #f7f8fa;
+  --mc-white: #ffffff;
+  --mc-ink: var(--color-blue-deep);
+  --mc-ink-muted: #52627b;
+  --mc-rule: #d8e1ee;
+  --mc-electric: var(--color-blue);
+  --mc-orange: var(--color-orange);
+  --mc-orange-bright: #ff862f;
+  --mc-space: clamp(68px, 8vw, 116px);
+  background: var(--mc-paper);
+  color: var(--mc-ink);
 }
 
-.mc-hero-layout {
-  position: relative;
-  min-height: 670px;
+/* ── Masthead próprio da Masterclass ────────────────────────────────────── */
+.mc-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--mc-paper) 92%, transparent);
+  border-bottom: 1px solid var(--mc-rule);
+  backdrop-filter: blur(14px);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.mc-hero-narrative {
-  position: relative;
-  z-index: 2;
+.mc-masthead--scrolled {
+  background: color-mix(in srgb, var(--mc-white) 95%, transparent);
+  box-shadow: 0 10px 30px rgba(17, 38, 75, 0.06);
+}
+
+.mc-masthead-inner {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 670px;
-  padding: 136px 45px 124px max(32px, calc((100vw - 1240px) / 2));
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 76px;
 }
 
-.mc-hero-content {
-  max-width: 650px;
-}
-
-.mc-hero-kicker {
-  margin-top: 1.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #aecbff;
-}
-
-#mc-hero-title {
-  margin-top: 0.9rem;
-  max-width: 650px;
-  font-size: clamp(2.05rem, 3.65vw, 3.35rem);
-  font-weight: 650;
-  letter-spacing: -0.045em;
-  line-height: 1.12;
-  color: var(--color-cream-warm);
-}
-
-.mc-hero-lead {
-  margin-top: 1.45rem;
-  max-width: 540px;
-  font-size: 1.0625rem;
-  line-height: 1.72;
-  color: #d3dff1;
-}
-
-.mc-hero-photo {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.mc-hero-photo img {
-  position: absolute;
-  inset: 0;
-  top: 84px;
-  width: 100%;
-  height: calc(100% - 84px);
-  object-fit: cover;
-  object-position: 62% 38%;
-}
-
-.mc-hero-fade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    #0b1420f5 0%,
-    #0b1420e6 34%,
-    #0b1420b5 49%,
-    #0b142052 63%,
-    #0b142000 79%
-  );
-}
-
-/* Faixa flutuante de informações do evento */
-.mc-bridge {
-  position: relative;
-  z-index: 20;
-  margin-top: -4.15rem;
-  margin-bottom: -4.15rem;
-  background: transparent;
-}
-
-.mc-event-inner {
-  padding: 26px 30px;
-}
-
-.mc-event-grid {
-  display: grid;
-  grid-template-columns: 1.18fr 0.62fr 1.55fr 0.95fr;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mc-event-item {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  column-gap: 12px;
-  align-content: center;
-  padding-inline: 22px;
+.mc-masthead-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
   min-width: 0;
 }
 
-.mc-event-item:first-child {
-  padding-left: 0;
-}
-
-.mc-event-item:last-child {
-  padding-right: 0;
-}
-
-.mc-event-item + .mc-event-item {
-  border-left: 1px solid color-mix(in srgb, var(--color-blue-deep) 14%, transparent);
-}
-
-.mc-event-icon {
-  grid-row: 1 / 3;
-  display: grid;
-  place-items: center;
-  width: 30px;
+.mc-masthead-brand a img {
   height: 36px;
-  color: var(--color-blue);
+  width: auto;
+  max-width: none;
 }
 
-.mc-event-label {
-  grid-column: 2;
-  font-size: 0.6875rem;
+.mc-masthead-stamp {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--mc-rule);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-graphite-muted);
+  color: var(--mc-ink-muted);
+  white-space: nowrap;
 }
 
-.mc-event-value {
-  grid-column: 2;
-  margin-top: 3px;
-  font-size: 1.0625rem;
-  font-weight: 650;
-  line-height: 1.32;
-  letter-spacing: -0.02em;
-  color: var(--color-blue-deep);
+.mc-masthead-stamp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mc-orange);
 }
 
-/* Seção 2: O que a aula vai explorar */
-.mc-explore {
-  background: var(--color-cream-warm);
-  padding-top: calc(var(--home-space) + 52px);
-  padding-bottom: var(--home-space);
+.mc-masthead-nav {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
 }
 
-.mc-topic-card {
+.mc-masthead-nav a {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 26px 24px 28px;
-  border-radius: 12px;
-  border: 1px solid #e4ebf5;
-  background: #f7f9fc;
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    background-color 0.25s ease;
-}
-
-.mc-topic-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--color-blue) 28%, #e4ebf5);
-  background: #ffffff;
-}
-
-.mc-topic-badge {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: #e8f0ff;
-  color: var(--color-blue);
   font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--mc-ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mc-masthead-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: var(--mc-electric);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-masthead-nav a:hover,
+.mc-masthead-nav a:focus-visible {
+  color: var(--mc-ink);
+}
+
+.mc-masthead-nav a:hover::after,
+.mc-masthead-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.mc-masthead .site-button {
+  min-height: 40px;
+  padding: 10px 18px;
+  font-size: 0.8125rem;
+}
+
+/* ── Seção 1: Hero Editorial Assimétrica ────────────────────────────────── */
+.mc-hero {
+  position: relative;
+  background: var(--mc-paper);
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(56px, 6.5vw, 96px);
+  border-bottom: 1px solid var(--mc-rule);
+}
+
+.mc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+  gap: clamp(32px, 4.5vw, 68px);
+  align-items: start;
+}
+
+.mc-hero-copy {
+  padding-top: clamp(4px, 1vw, 18px);
+}
+
+.mc-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--mc-electric);
+}
+
+.mc-hero-kicker::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--mc-orange);
+  flex-shrink: 0;
+}
+
+#mc-hero-title {
+  margin-top: 1.4rem;
+  font-size: clamp(2.15rem, 4.05vw, 3.65rem);
   font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+  color: var(--mc-ink);
+  text-wrap: balance;
+}
+
+.mc-hero-title-accent {
+  color: var(--mc-electric);
+}
+
+.mc-hero-lead {
+  margin-top: 1.75rem;
+  max-width: 54ch;
+  font-size: clamp(1.025rem, 1.25vw, 1.15rem);
+  line-height: 1.72;
+  color: var(--mc-ink-muted);
+}
+
+.mc-hero-actions {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.mc-hero-actions .site-button {
+  min-height: 52px;
+  padding-inline: 28px;
+  font-size: 0.9375rem;
+}
+
+/* Cartaz / Ficha gráfica do evento à direita da Hero */
+.mc-docket {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--mc-ink);
+  color: #ffffff;
+  box-shadow: 0 24px 60px rgba(17, 38, 75, 0.14);
+}
+
+.mc-docket-top {
+  position: relative;
+  padding: 28px 28px 26px;
+  background: var(--mc-electric);
+  color: #ffffff;
+}
+
+.mc-docket-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mc-docket-date {
+  display: flex;
+  align-items: baseline;
+  gap: 0.12em;
+  font-size: clamp(3.75rem, 5.8vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-docket-date-month {
+  font-size: 0.44em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #cfe0ff;
+}
+
+.mc-docket-mark img {
+  width: 112px;
+  height: auto;
+  opacity: 0.96;
+}
+
+.mc-docket-edition {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e6f0ff;
+}
+
+.mc-docket-list {
+  margin: 0;
+  padding: 8px 28px 24px;
+  list-style: none;
+}
+
+.mc-docket-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding-block: 16px;
+}
+
+.mc-docket-item + .mc-docket-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mc-docket-icon {
+  margin-top: 2px;
+  color: var(--mc-orange-bright);
+}
+
+.mc-docket-text {
+  font-size: 0.96875rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: #f4f7fc;
+}
+
+/* ── Seção 2: Índice Editorial Assimétrico ("O que a aula vai explorar") ── */
+.mc-explore {
+  background: var(--mc-white);
+  padding-block: var(--mc-space);
+}
+
+.mc-explore-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 5vw, 84px);
+  align-items: start;
+}
+
+.mc-explore-sticky {
+  position: sticky;
+  top: 108px;
+}
+
+.mc-index-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mc-electric);
+}
+
+.mc-index-label--light {
+  color: #aecbff;
+}
+
+.mc-explore-title {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--mc-ink);
+}
+
+.mc-explore-intro {
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--mc-ink-muted);
+}
+
+.mc-topics-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--mc-rule);
+}
+
+.mc-topic-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 28px 16px 28px 0;
+  border-bottom: 1px solid var(--mc-rule);
+  transition:
+    padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease;
+}
+
+.mc-topic-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--mc-electric);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-topic-row:hover {
+  padding-left: 16px;
+  background: #f8faff;
+}
+
+.mc-topic-row:hover::before {
+  transform: scaleY(1);
+}
+
+.mc-topic-num {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--mc-electric);
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-topic-text {
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  font-weight: 550;
+  line-height: 1.45;
   letter-spacing: -0.02em;
+  color: var(--mc-ink);
 }
 
-.mc-audience-band {
-  margin-top: 40px;
-  padding: 28px 32px;
+.mc-audience-note {
+  margin-top: 2.5rem;
+  padding: 28px 30px;
   border-radius: 14px;
-  border: 1px solid #dae6fa;
-  background: #f1f5fc;
+  background: var(--mc-paper);
+  border: 1px solid var(--mc-rule);
+  border-left: 3px solid var(--mc-orange);
 }
 
-/* Seção 3: Palestrante */
+.mc-audience-note p {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--mc-ink);
+}
+
+/* ── Seção 3: Galeria de Retrato ("Quem conduz a masterclass") ──────────── */
 .mc-speaker {
   position: relative;
-  background: var(--color-blue-deep);
+  background: var(--mc-ink);
   color: #ffffff;
-  padding-block: var(--home-space);
+  padding-block: var(--mc-space);
+  overflow: hidden;
 }
 
-.mc-speaker-frame {
+.mc-speaker-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 5.5vw, 84px);
+  align-items: center;
+}
+
+.mc-speaker-portrait-wrap {
   position: relative;
-  max-width: 400px;
-  margin-inline: auto;
-  padding: 0 18px 18px 0;
+  max-width: 440px;
 }
 
-.mc-speaker-frame::before {
+.mc-speaker-portrait-wrap::before {
   content: '';
   position: absolute;
-  inset: 28px 0 0 24px;
-  border-radius: var(--home-radius);
-  background: var(--color-blue);
+  top: -18px;
+  left: -18px;
+  width: 68%;
+  height: 55%;
+  border-top: 2px solid var(--mc-electric);
+  border-left: 2px solid var(--mc-electric);
+  border-top-left-radius: 14px;
+  pointer-events: none;
 }
 
-.mc-speaker-photo {
+.mc-speaker-portrait {
   position: relative;
   overflow: hidden;
-  border-radius: var(--home-radius);
-  border: 1px solid #ffffff20;
-  background: #1a335e;
-  box-shadow: 0 20px 50px rgba(7, 16, 36, 0.42);
+  border-radius: 14px;
+  background: #1b3159;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 64px rgba(5, 13, 29, 0.45);
 }
 
-.mc-speaker-photo img {
+.mc-speaker-portrait img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 14%;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mc-speaker-frame:hover .mc-speaker-photo img {
-  transform: scale(1.02);
+.mc-speaker-portrait-wrap:hover .mc-speaker-portrait img {
+  transform: scale(1.025);
 }
 
-/* Seção 4: GESTCORP ECA-USP */
+.mc-speaker-caption {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9cb4d9;
+}
+
+.mc-speaker-heading {
+  margin-top: 1rem;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  color: #cfe0ff;
+}
+
+.mc-speaker-name {
+  margin-top: 0.85rem;
+  font-size: clamp(2.5rem, 4.6vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+.mc-speaker-rule {
+  margin-top: 1.75rem;
+  width: 56px;
+  height: 2px;
+  background: var(--mc-orange-bright);
+}
+
+.mc-speaker-bio-text {
+  margin-top: 1.75rem;
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  line-height: 1.68;
+  color: #dce7f7;
+}
+
+/* ── Seção 4: Faixa Arquitetônica Azul Elétrico ("GESTCORP ECA-USP") ───── */
 .mc-gestcorp {
-  position: relative;
-  background: #f1f5fc;
-  padding-block: var(--home-space);
+  background: var(--mc-paper);
+  padding-block: var(--mc-space);
 }
 
-.mc-gestcorp-visual {
-  position: relative;
-  padding: 0 0 22px 22px;
-}
-
-.mc-gestcorp-visual::before {
-  content: '';
-  position: absolute;
-  inset: 38px 38px 0 0;
-  border-radius: var(--home-radius);
-  background: var(--color-blue);
-}
-
-.mc-gestcorp-photo {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--home-radius);
-  box-shadow: 0 16px 40px rgba(17, 38, 75, 0.14);
-}
-
-.mc-gestcorp-photo img {
-  display: block;
-  width: 100%;
-  height: 360px;
-  object-fit: cover;
-  object-position: center 35%;
-}
-
-/* Seção 5: Inscrição dividida */
-.mc-enrollment {
-  background: var(--color-blue-deep);
-}
-
-.mc-enrollment-grid {
-  max-width: 1320px;
-  margin-inline: auto;
+.mc-gestcorp-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.mc-enrollment-aside {
-  position: relative;
-  margin: 40px 0 40px 40px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   overflow: hidden;
-  min-height: 36rem;
+  border-radius: 18px;
+  background: var(--mc-electric);
+  color: #ffffff;
+  box-shadow: 0 24px 60px rgba(8, 96, 246, 0.18);
 }
 
-.mc-enrollment-aside > img {
+.mc-gestcorp-copy {
+  padding: clamp(32px, 4.5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mc-gestcorp-title {
+  margin-top: 1.15rem;
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.mc-gestcorp-text {
+  margin-top: 1.35rem;
+  max-width: 46ch;
+  font-size: 1.03125rem;
+  line-height: 1.72;
+  color: #e6f0ff;
+}
+
+.mc-gestcorp-media {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.mc-gestcorp-media img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 35%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mc-enrollment-aside-content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 100%;
-  padding: 45px 45px 60px;
+.mc-gestcorp-card:hover .mc-gestcorp-media img {
+  transform: scale(1.03);
 }
 
-.mc-enrollment-form-col {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 56px 45px;
+/* ── Seção 5: Estúdio Claro de Inscrição ("Faça sua inscrição") ─────────── */
+.mc-register {
+  background: var(--mc-white);
+  padding-block: var(--mc-space);
+  border-top: 1px solid var(--mc-rule);
 }
 
-.mc-enrollment-form-wrap {
-  width: 100%;
-  max-width: 470px;
-  margin-inline: auto;
+.mc-register-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(36px, 5vw, 80px);
+  align-items: start;
 }
 
-/* Controles do formulário da Masterclass */
+.mc-register-title {
+  margin-top: 1rem;
+  font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--mc-ink);
+}
+
+.mc-register-lead {
+  margin-top: 1.25rem;
+  max-width: 42ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--mc-ink-muted);
+}
+
+.mc-register-summary {
+  margin-top: 2.25rem;
+  border-top: 1px solid var(--mc-rule);
+}
+
+.mc-register-summary-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--mc-rule);
+  align-items: baseline;
+}
+
+.mc-register-summary-row dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mc-ink-muted);
+}
+
+.mc-register-summary-row dd {
+  margin: 0;
+  font-size: 0.96875rem;
+  font-weight: 600;
+  color: var(--mc-ink);
+}
+
+.mc-register-panel {
+  border-radius: 16px;
+  border: 1px solid var(--mc-rule);
+  border-top: 3px solid var(--mc-electric);
+  background: var(--mc-paper);
+  padding: clamp(24px, 3.2vw, 44px);
+}
+
+/* ── Controles do Formulário ────────────────────────────────────────────── */
 .mc-radio-option {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 46px;
+  min-height: 48px;
   padding: 10px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-cream-light);
-  color: var(--color-blue-deep);
+  border: 1px solid var(--mc-rule);
+  border-radius: 10px;
+  background: var(--mc-white);
+  color: var(--mc-ink);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -353,11 +663,11 @@
 }
 
 .mc-radio-option:hover {
-  border-color: color-mix(in srgb, var(--color-blue) 45%, var(--color-border));
+  border-color: color-mix(in srgb, var(--mc-electric) 50%, var(--mc-rule));
 }
 
 .mc-radio-option--checked {
-  border-color: var(--color-blue);
+  border-color: var(--mc-electric);
   background: var(--color-blue-soft);
   font-weight: 600;
 }
@@ -369,204 +679,141 @@
   cursor: pointer;
   font-size: 0.8125rem;
   line-height: 1.55;
-  color: var(--color-graphite-muted);
+  color: var(--mc-ink-muted);
 }
 
 .mc-form input:not([type='checkbox']):not([type='radio']):focus {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mc-electric) 16%, transparent);
+}
+
+/* ── Sticky CTA próprio em azul profundo ────────────────────────────────── */
+.mc-sticky .sticky-cta__inner {
+  background: color-mix(in srgb, var(--mc-ink) 96%, transparent);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 48px rgba(10, 22, 46, 0.28);
+}
+
+.mc-sticky-kicker {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #aecbff;
+}
+
+.mc-sticky-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ── Responsivo ─────────────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .mc-masthead-stamp {
+    display: inline-flex;
+  }
+
+  .mc-masthead-nav {
+    display: flex;
+  }
 }
 
 @media (max-width: 1023px) {
-  .mc-hero-layout {
-    min-height: 620px;
-  }
-
-  .mc-hero-narrative {
-    min-height: 620px;
-    padding: 126px 32px 110px 32px;
-  }
-
-  .mc-hero-content {
-    max-width: 540px;
-  }
-
-  .mc-hero-photo img {
-    object-position: 68% center;
-  }
-
-  .mc-hero-fade {
-    background: linear-gradient(
-      90deg,
-      #0b1420f5,
-      #0b1420d9 44%,
-      #0b142080 66%,
-      #0b142000 90%
-    );
-  }
-
-  .mc-event-inner {
-    padding: 22px 24px;
-  }
-
-  .mc-event-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 24px;
-  }
-
-  .mc-event-item {
-    padding-inline: 0;
-  }
-
-  .mc-event-item + .mc-event-item {
-    border-left: 0;
-  }
-
-  .mc-enrollment-aside {
-    margin: 30px 0 30px 25px;
-  }
-
-  .mc-enrollment-aside-content {
-    padding: 32px;
-  }
-
-  .mc-enrollment-form-col {
-    padding: 45px 30px;
-  }
-}
-
-@media (max-width: 767px) {
-  .mc-hero-layout,
-  .mc-hero-narrative {
-    min-height: 0;
-  }
-
-  .mc-hero-narrative {
-    padding: 270px 28px 82px;
-  }
-
-  .mc-hero-photo img {
-    top: 72px;
-    height: calc(100% - 72px);
-    object-position: 65% top;
-  }
-
-  .mc-hero-fade {
-    background: linear-gradient(
-      180deg,
-      #0b142000 0%,
-      #0b142000 16%,
-      #0b142085 28%,
-      #0b1420e6 42%,
-      #0b1420f5 66%,
-      #0b1420f5 100%
-    );
-  }
-
-  .mc-bridge {
-    margin-top: -3rem;
-    margin-bottom: -3rem;
-  }
-
-  .mc-explore {
-    padding-top: calc(var(--home-space) + 46px);
-  }
-
-  .mc-audience-band {
-    padding: 24px 20px;
-  }
-
-  .mc-gestcorp-photo img {
-    height: 270px;
-  }
-
-  .mc-enrollment-grid {
+  .mc-hero-grid,
+  .mc-explore-grid,
+  .mc-speaker-grid,
+  .mc-gestcorp-card,
+  .mc-register-grid {
     grid-template-columns: 1fr;
   }
 
-  .mc-enrollment-aside {
-    min-height: 390px;
-    margin: 24px 24px 0;
-    border-radius: 12px;
+  .mc-explore-sticky {
+    position: static;
   }
 
-  .mc-enrollment-aside-content {
-    padding: 200px 28px 36px;
+  .mc-docket {
+    max-width: 560px;
   }
 
-  .mc-enrollment-form-col {
-    padding: 32px 24px 44px;
+  .mc-speaker-portrait-wrap {
+    max-width: 390px;
   }
 
-  .mc-enrollment-form-wrap {
-    max-width: none;
+  .mc-gestcorp-media {
+    min-height: 280px;
+    order: -1;
   }
 }
 
 @media (max-width: 639px) {
-  .mc-hero-narrative {
-    padding: 245px 20px 76px;
+  .mc-masthead-inner {
+    height: 68px;
+  }
+
+  .mc-masthead-brand a img {
+    height: 30px;
+  }
+
+  .mc-masthead .mc-desktop-cta {
+    display: none;
   }
 
   #mc-hero-title {
-    font-size: clamp(1.8rem, 7.2vw, 2.4rem);
+    font-size: clamp(1.85rem, 8.2vw, 2.4rem);
   }
 
-  .mc-hero-lead {
-    font-size: 0.9375rem;
+  .mc-docket-top {
+    padding: 22px 20px 20px;
   }
 
-  .mc-event-inner {
-    padding: 18px 18px;
+  .mc-docket-list {
+    padding: 6px 20px 18px;
   }
 
-  .mc-event-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .mc-topic-row {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 22px 8px 22px 0;
   }
 
-  .mc-event-value {
-    font-size: 1rem;
+  .mc-topic-row:hover {
+    padding-left: 10px;
   }
 
-  .mc-speaker-frame {
-    max-width: 340px;
-    padding: 0 12px 12px 0;
+  .mc-audience-note {
+    padding: 22px 20px;
   }
 
-  .mc-speaker-frame::before {
-    inset: 20px 0 0 16px;
+  .mc-speaker-portrait-wrap::before {
+    top: -12px;
+    left: -12px;
   }
 
-  .mc-gestcorp-visual {
-    padding: 0 0 14px 14px;
+  .mc-register-summary-row {
+    grid-template-columns: 96px minmax(0, 1fr);
   }
 
-  .mc-gestcorp-visual::before {
-    inset: 26px 26px 0 0;
-  }
-
-  .mc-enrollment-aside {
-    margin: 18px 18px 0;
-    min-height: 340px;
-  }
-
-  .mc-enrollment-aside-content {
-    padding: 170px 22px 30px;
-  }
-
-  .mc-enrollment-form-col {
-    padding: 26px 18px 38px;
+  .mc-sticky-title {
+    font-size: 0.75rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mc-topic-card,
-  .mc-speaker-photo img {
+  .mc-masthead,
+  .mc-masthead-nav a::after,
+  .mc-topic-row,
+  .mc-topic-row::before,
+  .mc-speaker-portrait img,
+  .mc-gestcorp-media img {
     transition: none !important;
   }
 
-  .mc-topic-card:hover,
-  .mc-speaker-frame:hover .mc-speaker-photo img {
+  .mc-topic-row:hover {
+    padding-left: 0;
+  }
+
+  .mc-speaker-portrait-wrap:hover .mc-speaker-portrait img,
+  .mc-gestcorp-card:hover .mc-gestcorp-media img {
     transform: none !important;
   }
 }

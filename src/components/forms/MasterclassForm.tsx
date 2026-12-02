@@ -177,7 +177,7 @@ export function MasterclassForm() {
   }
 
   const fieldClass =
-    'w-full min-h-12 rounded-xl border border-border bg-cream-light px-4 py-3 text-base text-graphite transition-colors placeholder:text-graphite-muted/60 focus:border-blue focus:bg-cream-warm focus:outline-2 focus:outline-offset-0 focus:outline-blue'
+    'w-full min-h-12 rounded-xl border border-border bg-white px-4 py-3 text-base text-graphite transition-colors placeholder:text-graphite-muted/60 focus:border-blue focus:outline-2 focus:outline-offset-0 focus:outline-blue'
   const labelClass = 'mb-2 block text-sm font-medium text-blue-deep'
 
   return (
