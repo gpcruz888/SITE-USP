@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
 import { captureAttribution, submitMasterclassLead } from '@/lib/crm'
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error'
@@ -161,27 +160,24 @@ export function MasterclassForm() {
         </p>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
-          <Button href="/" variant="secondary" size="md" className="group/cta">
+          <a href="/" className="mc-btn mc-btn--primary">
             Conheça a especialização
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Button>
-          <Button type="button" variant="ghost" size="md" onClick={handleReset}>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <button type="button" onClick={handleReset} className="mc-btn mc-btn--outline">
             Fazer outra inscrição
-          </Button>
+          </button>
         </div>
       </div>
     )
   }
 
   const fieldClass =
-    'w-full min-h-12 rounded-xl border border-border bg-white px-4 py-3 text-base text-graphite transition-colors placeholder:text-graphite-muted/60 focus:border-blue focus:outline-2 focus:outline-offset-0 focus:outline-blue'
-  const labelClass = 'mb-2 block text-sm font-medium text-blue-deep'
+    'w-full min-h-11 rounded-lg border border-[#dce3ee] bg-white px-3.5 py-2.5 text-[0.9375rem] text-graphite transition-colors placeholder:text-graphite-muted/60 focus:border-[#f66403] focus:outline-none'
+  const labelClass = 'mb-1.5 block text-[0.8125rem] font-semibold text-blue-deep'
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mc-form space-y-5" aria-describedby="mc-form-status">
+    <form onSubmit={handleSubmit} noValidate className="mc-form space-y-4" aria-describedby="mc-form-status">
       <div>
         <label htmlFor="mc-nome" className={labelClass}>
           Nome completo
@@ -255,9 +251,8 @@ export function MasterclassForm() {
       </div>
 
       <fieldset className="pt-1">
-        <legend className="mb-2.5 text-sm leading-snug font-medium text-blue-deep">
-          Você gostaria de receber informações sobre a especialização presencial do GESTCORP?{' '}
-          <span className="font-normal text-graphite-muted">(opcional)</span>
+        <legend className="mb-2 text-[0.8125rem] leading-snug font-semibold text-blue-deep">
+          Você gostaria de receber informações sobre a especialização presencial do GESTCORP?
         </legend>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {[
@@ -281,7 +276,7 @@ export function MasterclassForm() {
                   value={option.value}
                   checked={checked}
                   onChange={() => updateField('interesseEspecializacao', option.value)}
-                  className="h-4 w-4 shrink-0 accent-blue"
+                  className="h-4 w-4 shrink-0 accent-[#f66403]"
                 />
                 <span>{option.label}</span>
               </label>
@@ -290,13 +285,13 @@ export function MasterclassForm() {
         </div>
       </fieldset>
 
-      <div className="space-y-3 pt-1">
+      <div className="space-y-2.5 pt-1">
         <div>
           <label className="mc-checkbox-label">
             <input
               type="checkbox"
               name="autorizacaoDados"
-              className="mt-0.5 h-4 w-4 shrink-0 rounded-none accent-blue"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded-none accent-[#f66403]"
               checked={values.autorizacaoDados}
               onChange={(e) => updateField('autorizacaoDados', e.target.checked)}
               onBlur={() => handleBlur('autorizacaoDados')}
@@ -320,7 +315,7 @@ export function MasterclassForm() {
             <input
               type="checkbox"
               name="comunicacoes"
-              className="mt-0.5 h-4 w-4 shrink-0 rounded-none accent-blue"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded-none accent-[#f66403]"
               checked={values.comunicacoes}
               onChange={(e) => updateField('comunicacoes', e.target.checked)}
             />
@@ -334,14 +329,21 @@ export function MasterclassForm() {
 
       <p className="text-xs leading-relaxed text-graphite-muted">
         Consulte nossa{' '}
-        <a href="/politica-de-privacidade" className="underline underline-offset-2 hover:text-blue">
+        <a
+          href="/politica-de-privacidade"
+          className="font-semibold text-blue-deep underline underline-offset-2 hover:text-[#f66403]"
+        >
           Política de Privacidade
         </a>{' '}
         para saber como tratamos seus dados.
       </p>
 
       <div className="pt-1">
-        <Button type="submit" size="lg" variant="primary" disabled={status === 'loading'} className="w-full">
+        <button
+          type="submit"
+          disabled={status === 'loading'}
+          className="mc-btn mc-btn--primary mc-btn--full"
+        >
           {status === 'loading' ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -350,7 +352,7 @@ export function MasterclassForm() {
           ) : (
             'Quero me inscrever'
           )}
-        </Button>
+        </button>
       </div>
 
       <div id="mc-form-status" className="text-xs leading-relaxed text-graphite-muted" role="status" aria-live="polite">
