@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
-import { captureAttribution, submitMasterclassLead } from '@/lib/crm'
+import { captureAttribution, submitCrmLead } from '@/lib/crm'
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error'
 
@@ -117,7 +117,14 @@ export function MasterclassForm() {
     setStatus('loading')
     setServerError('')
 
-    const result = await submitMasterclassLead(values)
+    // Mesma integração do formulário do site principal (CRM Mais Alunos, "Fale com a Secretaria").
+    const result = await submitCrmLead({
+      nome: values.nome,
+      email: values.email,
+      whatsapp: values.whatsapp,
+      consentimento: values.autorizacaoDados,
+      comunicacoes: values.comunicacoes,
+    })
     if (result.ok) {
       setValues(createInitialValues())
       setErrors({})

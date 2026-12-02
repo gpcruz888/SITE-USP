@@ -377,11 +377,20 @@ export function Masterclass() {
           <div className="container-site">
             <div className="mc-hero-grid">
               <div className="mc-hero-copy">
-                <p className="mc-hero-kicker">Masterclass GESTCORP ECA-USP | Renata Binotto</p>
+                <p className="mc-hero-kicker">
+                  Masterclass GESTCORP ECA-USP{' '}
+                  <span className="mc-hero-kicker-sep" aria-hidden="true">
+                    |
+                  </span>{' '}
+                  <span className="mc-hero-kicker-name">Renata Binotto</span>
+                </p>
 
                 <h1 id="mc-hero-title">
-                  Da informação à influência: como os CEOs consomem conteúdo e constroem{' '}
-                  <span className="mc-hero-title-accent">reputação no LinkedIn</span>
+                  <span className="mc-hero-title-thesis">Da informação à influência:</span>{' '}
+                  <span className="mc-hero-title-rest">
+                    como os CEOs consomem conteúdo e constroem{' '}
+                    <span className="mc-hero-title-accent">reputação no LinkedIn</span>
+                  </span>
                 </h1>
 
                 <p className="mc-hero-lead">
@@ -462,6 +471,11 @@ export function Masterclass() {
                   diferença e da análise que Renata fez de dez perfis de executivos Top Voices para
                   uma participação na Mega Brasil.
                 </p>
+                <p className="mc-audience-note">
+                  A aula foi pensada para quem atua em Comunicação Corporativa, Relações Públicas,
+                  reputação, marca, assessoria e comunicação de liderança, e para gestores que
+                  cuidam da presença pública de executivos.
+                </p>
               </div>
 
               <div>
@@ -480,20 +494,6 @@ export function Masterclass() {
                     </li>
                   ))}
                 </ul>
-
-                <div className="mc-audience-note" data-mc-reveal="scale" style={delayStyle(160)}>
-                  <p>
-                    A aula foi pensada para quem atua em Comunicação Corporativa, Relações Públicas,
-                    reputação, marca, assessoria e comunicação de liderança, e para gestores que
-                    cuidam da presença pública de executivos.
-                  </p>
-                  <div className="mt-5">
-                    <a href="#inscricao" className="mc-btn mc-btn--primary">
-                      Quero me inscrever
-                      <Icon icon={ArrowRight} size={18} strokeWidth={2.2} />
-                    </a>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
