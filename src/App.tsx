@@ -16,6 +16,7 @@ import { Turma2027 } from '@/sections/Turma2027'
 import { ProcessoSeletivo } from '@/sections/ProcessoSeletivo'
 import { Faq } from '@/sections/Faq'
 import { Encerramento } from '@/sections/Encerramento'
+import { Masterclass } from '@/pages/Masterclass'
 import { PoliticaPrivacidade } from '@/pages/PoliticaPrivacidade'
 
 const AdminApp = lazy(() => import('@/admin/AdminApp'))
@@ -25,6 +26,7 @@ export default function App() {
   if (/^\/admin(?:\/|$)/.test(window.location.pathname)) return <Suspense fallback={<div role="status" style={{padding:40}}>Carregando…</div>}><AdminApp /></Suspense>
   if (window.location.pathname === '/inscricao') return <Suspense fallback={<div role="status" style={{padding:40}}>Carregando…</div>}><PublicApplication /></Suspense>
   if (window.location.pathname === '/politica-de-privacidade') return <PoliticaPrivacidade />
+  if (/^\/masterclass(?:\/|$)/.test(window.location.pathname)) return <Masterclass />
   return <PublicHome />
 }
 

@@ -38,6 +38,15 @@ const groups: { selector: string; kind: Kind; stagger?: boolean; delay?: number 
   { selector: '.faq-section .border-t > .border-b', kind: 'up', stagger: true },
   { selector: '.closing-section .closing-photo', kind: 'fade' },
   { selector: '.closing-section .max-w-2xl', kind: 'up', delay: 70 },
+  { selector: '.mc-explore .grid', kind: 'up' },
+  { selector: '.mc-topic-card', kind: 'scale', stagger: true },
+  { selector: '.mc-audience-band', kind: 'up', delay: 70 },
+  { selector: '.mc-speaker-frame', kind: 'scale' },
+  { selector: '.mc-speaker-bio', kind: 'right', delay: 80 },
+  { selector: '.mc-gestcorp-copy', kind: 'left' },
+  { selector: '.mc-gestcorp-visual', kind: 'scale', delay: 80 },
+  { selector: '.mc-enrollment-aside', kind: 'fade' },
+  { selector: '.mc-enrollment-card', kind: 'right', delay: 70 },
   { selector: 'footer', kind: 'up' },
 ]
 

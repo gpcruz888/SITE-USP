@@ -8,6 +8,8 @@
     { "source": "/api/:path*", "destination": "/api/index?route=:path*" },
     { "source": "/admin/:path*", "destination": "/index.html" },
     { "source": "/inscricao", "destination": "/index.html" },
+    { "source": "/masterclass", "destination": "/index.html" },
+    { "source": "/masterclass/:path*", "destination": "/index.html" },
     { "source": "/politica-de-privacidade", "destination": "/index.html" }
   ],
   "headers": [{
