@@ -419,30 +419,32 @@ export function Masterclass() {
                   />
                 </div>
 
-                <aside className="mc-docket" aria-label="Informações da masterclass">
-                  <div className="mc-docket-top">
-                    <div className="mc-docket-date" aria-hidden="true">
-                      <span>08</span>
-                      <span className="mc-docket-date-month">.12</span>
+                <div className="mc-docket-enter">
+                  <aside className="mc-docket" aria-label="Informações da masterclass">
+                    <div className="mc-docket-top">
+                      <div className="mc-docket-date" aria-hidden="true">
+                        <span>08</span>
+                        <span className="mc-docket-date-month">.12</span>
+                      </div>
+                      <p className="mc-docket-sub">
+                        Masterclass presencial
+                        <br />
+                        ECA-USP
+                      </p>
                     </div>
-                    <p className="mc-docket-sub">
-                      Masterclass presencial
-                      <br />
-                      ECA-USP
-                    </p>
-                  </div>
 
-                  <ul className="mc-docket-list">
-                    {eventFacts.map((item) => (
-                      <li key={item.label} className="mc-docket-item">
-                        <span className="mc-docket-icon" aria-hidden="true">
-                          <Icon icon={item.icon} size={17} strokeWidth={1.9} />
-                        </span>
-                        <span className="mc-docket-text">{item.value}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </aside>
+                    <ul className="mc-docket-list">
+                      {eventFacts.map((item) => (
+                        <li key={item.label} className="mc-docket-item">
+                          <span className="mc-docket-icon" aria-hidden="true">
+                            <Icon icon={item.icon} size={17} strokeWidth={1.9} />
+                          </span>
+                          <span className="mc-docket-text">{item.value}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </aside>
+                </div>
               </div>
             </div>
           </div>
