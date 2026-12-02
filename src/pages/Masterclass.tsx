@@ -207,7 +207,6 @@ function MasterclassStickyCta() {
     >
       <div className="sticky-cta__inner">
         <div className="min-w-0">
-          <p className="mc-sticky-kicker">Inscrição gratuita</p>
           <p className="mc-sticky-title truncate">Masterclass 08.12 · 19h30 · ECA-USP</p>
         </div>
         <a href="#inscricao" className="mc-btn mc-btn--primary mc-btn--sm" tabIndex={visible ? 0 : -1}>
@@ -454,9 +453,6 @@ export function Masterclass() {
           <div className="container-site">
             <div className="mc-explore-grid">
               <div className="mc-explore-intro-col" data-mc-reveal="left">
-                <p className="mc-kicker">
-                  <span className="mc-kicker-num">01 /</span> A masterclass
-                </p>
                 <h2 id="sobre-a-aula-title" className="mc-explore-title">
                   O que a aula vai explorar
                 </h2>
@@ -547,9 +543,6 @@ export function Masterclass() {
                 </div>
 
                 <div className="mc-speaker-bio" data-mc-reveal="right" style={delayStyle(180)}>
-                  <p className="mc-kicker mc-kicker--light">
-                    <span className="mc-kicker-num">02 /</span> Palestrante
-                  </p>
                   <h2 id="palestrante-title" className="mc-speaker-heading">
                     Quem conduz a masterclass
                   </h2>
@@ -569,9 +562,6 @@ export function Masterclass() {
           <div className="container-site">
             <div className="mc-gestcorp-card" data-mc-reveal="up">
               <div className="mc-gestcorp-copy" data-mc-reveal="left" style={delayStyle(100)}>
-                <p className="mc-kicker">
-                  <span className="mc-kicker-num">03 /</span> Especialização
-                </p>
                 <h2 id="gestcorp-title" className="mc-gestcorp-title">
                   Uma masterclass do GESTCORP ECA-USP
                 </h2>
@@ -620,9 +610,6 @@ export function Masterclass() {
           <div className="container-site">
             <div className="mc-register-grid">
               <div className="mc-register-aside" data-mc-reveal="left">
-                <p className="mc-kicker">
-                  <span className="mc-kicker-num">04 /</span> Inscrição gratuita
-                </p>
                 <h2 id="mc-inscricao-title" className="mc-register-title">
                   Faça sua inscrição
                 </h2>

@@ -475,26 +475,6 @@
   color: var(--mc-ink);
 }
 
-/* ── Rótulos numerados das seções (01 /, 02 /, 03 /, 04 /) ─────────────── */
-.mc-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--mc-kicker-muted);
-}
-
-.mc-kicker-num {
-  color: var(--mc-orange);
-}
-
-.mc-kicker--light {
-  color: #9bb1d2;
-}
-
 /* ── Seção 2: O que a aula vai explorar ─────────────────────────────────── */
 .mc-explore {
   background: var(--mc-white);
@@ -509,7 +489,6 @@
 }
 
 .mc-explore-title {
-  margin-top: 0.85rem;
   font-size: clamp(1.9rem, 2.9vw, 2.55rem);
   font-weight: 800;
   line-height: 1.12;
@@ -756,7 +735,6 @@
 }
 
 .mc-speaker-heading {
-  margin-top: 0.7rem;
   font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -822,7 +800,6 @@
 }
 
 .mc-gestcorp-title {
-  margin-top: 0.75rem;
   font-size: clamp(1.75rem, 2.8vw, 2.45rem);
   font-weight: 800;
   line-height: 1.1;
@@ -896,7 +873,6 @@
 }
 
 .mc-register-title {
-  margin-top: 0.85rem;
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: 800;
   line-height: 1.1;
@@ -1169,14 +1145,6 @@
   background: color-mix(in srgb, var(--mc-ink-dark) 96%, transparent);
   border-color: rgba(255, 255, 255, 0.15);
   box-shadow: 0 18px 48px rgba(10, 22, 46, 0.28);
-}
-
-.mc-sticky-kicker {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ff9c5c;
 }
 
 .mc-sticky-title {
