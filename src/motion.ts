@@ -38,13 +38,6 @@ const groups: { selector: string; kind: Kind; stagger?: boolean; delay?: number 
   { selector: '.faq-section .border-t > .border-b', kind: 'up', stagger: true },
   { selector: '.closing-section .closing-photo', kind: 'fade' },
   { selector: '.closing-section .max-w-2xl', kind: 'up', delay: 70 },
-  { selector: '.mc-explore-intro-col', kind: 'left' },
-  { selector: '.mc-topic-row', kind: 'up', stagger: true },
-  { selector: '.mc-audience-note', kind: 'up', delay: 80 },
-  { selector: '.mc-speaker-card', kind: 'up' },
-  { selector: '.mc-gestcorp-card', kind: 'up' },
-  { selector: '.mc-register-aside', kind: 'left' },
-  { selector: '.mc-register-panel', kind: 'right', delay: 70 },
   { selector: 'footer', kind: 'up' },
 ]
 

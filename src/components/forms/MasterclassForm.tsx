@@ -300,7 +300,7 @@ export function MasterclassForm() {
             />
             <span className="min-w-0 text-pretty">
               Autorizo o uso dos meus dados para a inscrição e o envio de informações sobre a
-              masterclass.*
+              masterclass.
             </span>
           </label>
           {touched.autorizacaoDados && errors.autorizacaoDados && (

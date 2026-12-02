@@ -6,8 +6,9 @@
 .mc-page {
   --mc-white: #ffffff;
   --mc-paper: #f7f8fa;
-  --mc-peach: #fdf4ed;
-  --mc-peach-card: #fff5ed;
+  --mc-ice: #eef3fb;
+  --mc-blue: var(--color-blue);
+  --mc-blue-dark: var(--color-blue-dark);
   --mc-ink: #11264b;
   --mc-ink-dark: #101d35;
   --mc-ink-muted: #52627b;
@@ -86,6 +87,17 @@
 
 .mc-btn--outline:hover {
   background: var(--mc-orange);
+  color: #ffffff;
+}
+
+.mc-btn--outline-blue {
+  background: transparent;
+  border-color: var(--mc-blue);
+  color: var(--mc-blue);
+}
+
+.mc-btn--outline-blue:hover {
+  background: var(--mc-blue);
   color: #ffffff;
 }
 
@@ -208,22 +220,11 @@
 }
 
 .mc-hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--mc-ink-muted);
-}
-
-.mc-hero-kicker::before {
-  content: '';
-  width: 24px;
-  height: 2px;
-  background: var(--mc-orange);
-  flex-shrink: 0;
 }
 
 #mc-hero-title {
@@ -259,7 +260,7 @@
 /* Palco visual direito da Hero: círculo laranja + Renata recortada + card 08.12 */
 .mc-hero-stage {
   position: relative;
-  min-height: 520px;
+  min-height: 600px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 268px;
   align-items: end;
@@ -275,10 +276,10 @@
 
 .mc-hero-halo {
   position: absolute;
-  right: -12%;
+  right: -14%;
   bottom: -6%;
-  width: 440px;
-  height: 440px;
+  width: 475px;
+  height: 475px;
   border-radius: 50%;
   background: rgba(255, 224, 198, 0.55);
   pointer-events: none;
@@ -288,8 +289,8 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 340px;
-  height: 340px;
+  width: 385px;
+  height: 385px;
   border-radius: 50%;
   transform: translate(-36%, -52%);
   background: linear-gradient(155deg, #ff9447 0%, #f66403 78%);
@@ -300,10 +301,10 @@
   position: relative;
   z-index: 2;
   display: block;
-  width: min(360px, 118%);
+  width: min(440px, 134%);
   max-width: none;
   height: auto;
-  max-height: 515px;
+  max-height: 600px;
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 18px 34px rgba(17, 38, 75, 0.14));
@@ -479,17 +480,17 @@
 
 .mc-audience-note {
   margin-top: 1.75rem;
-  padding: 24px 28px;
-  border-radius: 14px;
-  border: 1px solid #f4dfd0;
-  border-left: 3.5px solid var(--mc-orange);
-  background: linear-gradient(135deg, #fff5ed 0%, #fffaf6 100%);
+  padding: 28px 30px;
+  border-radius: 16px;
+  border: 0;
+  background: var(--mc-blue);
+  box-shadow: 0 18px 40px rgba(8, 96, 246, 0.2);
 }
 
 .mc-audience-note p {
-  font-size: 0.96875rem;
+  font-size: 1rem;
   line-height: 1.68;
-  color: var(--mc-ink);
+  color: #ffffff;
 }
 
 /* ── Seção 3: Quem conduz a masterclass (Painel escuro contido) ─────────── */
@@ -608,7 +609,7 @@
   color: #dce7f7;
 }
 
-/* ── Seção 4: Uma masterclass do GESTCORP ECA-USP (Card pêssego curvo) ──── */
+/* ── Seção 4: Uma masterclass do GESTCORP ECA-USP (Card azul-gelo frio) ─── */
 .mc-gestcorp {
   background: var(--mc-white);
   padding-top: clamp(24px, 3.5vw, 44px);
@@ -621,8 +622,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
   overflow: hidden;
   border-radius: 22px;
-  border: 1px solid #f2e4d8;
-  background: var(--mc-peach);
+  border: 1px solid #d6e2f2;
+  background: var(--mc-ice);
 }
 
 .mc-gestcorp-copy {
@@ -663,7 +664,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center;
+  object-position: center center;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -792,70 +793,174 @@
 
 /* ── Rodapé próprio da Masterclass ──────────────────────────────────────── */
 .mc-footer {
-  background: #0e1b33;
+  background: #0d1a31;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: #d2e2ff;
-  padding-block: 36px;
+  padding-top: 56px;
+  padding-bottom: 96px;
 }
 
-.mc-footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.75rem 2.5rem;
+.mc-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr) minmax(0, 1.1fr);
+  gap: 2.5rem 3rem;
 }
 
 .mc-footer-logos {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .mc-footer-logos .hero-gestcorp-logo {
-  width: 148px;
+  width: 152px;
 }
 
 .mc-footer-logos .header-eca-logo {
-  height: 32px;
+  height: 34px;
   width: auto;
 }
 
-.mc-footer-info {
-  padding-left: 1.75rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
-  max-width: 540px;
-}
-
 .mc-footer-title {
-  font-size: 0.875rem;
+  margin-top: 1.25rem;
+  max-width: 28rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.5;
   color: #ffffff;
 }
 
 .mc-footer-sub {
-  margin-top: 0.25rem;
-  font-size: 0.78rem;
-  line-height: 1.5;
+  margin-top: 0.55rem;
+  max-width: 28rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
   color: #9cb3d4;
 }
 
-.mc-footer-links {
-  margin-top: 0.6rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.75rem;
+.mc-footer-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #89a2c7;
 }
 
-.mc-footer-links a {
+.mc-footer-nav {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mc-footer-nav a {
+  font-size: 0.875rem;
   color: #d2e2ff;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.mc-footer-links a:hover {
+.mc-footer-nav a:hover {
+  color: var(--mc-orange);
+}
+
+.mc-footer-address {
+  margin-top: 1rem;
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #d2e2ff;
+}
+
+.mc-footer-address-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.mc-footer-address-row svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+  color: var(--mc-orange);
+}
+
+.mc-footer-address a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mc-footer-address a:hover {
+  color: var(--mc-orange);
+}
+
+.mc-footer-socials {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.mc-footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d2e2ff;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.mc-footer-social-btn:hover {
+  border-color: var(--mc-orange);
+  background: var(--mc-orange);
+  color: var(--mc-ink-dark);
+}
+
+.mc-footer-bottom {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  font-size: 0.75rem;
+  color: #9cb3d4;
+}
+
+.mc-footer-bottom-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.mc-footer-bottom-brand img {
+  height: 22px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.75;
+}
+
+.mc-footer-bottom a {
+  color: #d2e2ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mc-footer-bottom a:hover {
   color: var(--mc-orange);
 }
 
@@ -916,23 +1021,24 @@
   }
 
   .mc-hero-figure {
-    min-height: 410px;
+    min-height: 470px;
   }
 
   .mc-hero-renata {
-    width: min(320px, 100%);
-    max-height: 410px;
+    width: min(370px, 110%);
+    max-height: 470px;
   }
 
   .mc-hero-circle {
-    width: 280px;
-    height: 280px;
+    width: 310px;
+    height: 310px;
   }
 
   .mc-explore-grid,
   .mc-speaker-grid,
   .mc-gestcorp-card,
-  .mc-register-grid {
+  .mc-register-grid,
+  .mc-footer-grid {
     grid-template-columns: 1fr;
   }
 
@@ -948,14 +1054,6 @@
   .mc-gestcorp-curve {
     display: none;
   }
-
-  .mc-footer-info {
-    padding-left: 0;
-    border-left: 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-    width: 100%;
-  }
 }
 
 @media (max-width: 767px) {
@@ -965,25 +1063,25 @@
   }
 
   .mc-hero-figure {
-    min-height: 360px;
+    min-height: 430px;
   }
 
   .mc-hero-circle {
-    width: 250px;
-    height: 250px;
+    width: 275px;
+    height: 275px;
     transform: translate(-48%, -50%);
   }
 
   .mc-hero-halo {
-    width: 310px;
-    height: 310px;
+    width: 335px;
+    height: 335px;
     right: 50%;
     transform: translateX(50%);
   }
 
   .mc-hero-renata {
-    width: 270px;
-    max-height: 360px;
+    width: 330px;
+    max-height: 430px;
   }
 
   .mc-docket {

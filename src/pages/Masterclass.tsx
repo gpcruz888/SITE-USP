@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, CalendarDays, Clock3, MapPin, Ticket } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { ArrowRight, CalendarDays, Clock3, Mail, MapPin, Ticket } from 'lucide-react'
 import { MasterclassForm } from '@/components/forms/MasterclassForm'
 import { Icon } from '@/components/ui/Icon'
 import { Logo } from '@/components/ui/Logo'
 import { banners } from '@/data/banners'
 import { contact } from '@/data/contact'
+import logoEcaUsp2017 from '@/img/logo_ECA_USP_2017.png'
 import renataBinottoCutout from '@/img/renata-binotto-cutout.png'
 import '@/styles/masterclass.css'
 
@@ -32,7 +33,11 @@ const explorationTopics = [
   'Que comportamentos e escolhas de comunicação fazem uma liderança ganhar relevância no ambiente digital',
 ] as const
 
-function MasterclassHeader() {
+function delayStyle(ms: number): CSSProperties {
+  return { '--mc-delay': `${ms}ms` } as CSSProperties
+}
+
+function MasterclassHeader({ progress }: { progress: number }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -163,6 +168,12 @@ function MasterclassHeader() {
           </div>
         </nav>
       </div>
+
+      <div
+        className="mc-scroll-progress"
+        style={{ transform: `scaleX(${progress})` }}
+        aria-hidden="true"
+      />
     </header>
   )
 }
@@ -208,6 +219,11 @@ function MasterclassStickyCta() {
 }
 
 export function Masterclass() {
+  const pageRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const [scrollProgress, setScrollProgress] = useState(0)
+
   useEffect(() => {
     const previousTitle = document.title
     document.title = PAGE_TITLE
@@ -226,8 +242,117 @@ export function Masterclass() {
     }
   }, [])
 
+  useEffect(() => {
+    const page = pageRef.current
+    if (!page) return
+
+    const targets = Array.from(page.querySelectorAll<HTMLElement>('[data-mc-reveal]'))
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('mc-revealed'))
+      return
+    }
+
+    page.classList.add('mc-reveal-ready')
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('mc-revealed')
+          observer.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -60px 0px' },
+    )
+
+    const viewCutoff = window.innerHeight * 0.92
+    targets.forEach((el) => {
+      if (el.getBoundingClientRect().top <= viewCutoff) {
+        el.classList.add('mc-revealed')
+      } else {
+        observer.observe(el)
+      }
+    })
+
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const block = target.closest<HTMLElement>('[data-mc-reveal]')
+      if (!block || block.classList.contains('mc-revealed')) return
+      block.classList.add('mc-revealed')
+      observer.unobserve(block)
+    }
+
+    page.addEventListener('focusin', onFocusIn, true)
+
+    return () => {
+      observer.disconnect()
+      page.removeEventListener('focusin', onFocusIn, true)
+      page.classList.remove('mc-reveal-ready')
+    }
+  }, [])
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let rafId: number | null = null
+
+    const updateScrollEffects = () => {
+      rafId = null
+      const doc = document.documentElement
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight)
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll))
+      setScrollProgress(ratio)
+
+      if (!reduced && heroRef.current) {
+        const heroHeight = Math.max(1, heroRef.current.offsetHeight)
+        const heroRatio = Math.min(1, Math.max(0, window.scrollY / heroHeight))
+        heroRef.current.style.setProperty('--mc-hero-scroll', heroRatio.toFixed(4))
+      }
+    }
+
+    const onScroll = () => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(updateScrollEffects)
+    }
+
+    updateScrollEffects()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  function handleStageMouseMove(event: MouseEvent<HTMLDivElement>) {
+    const stage = stageRef.current
+    if (!stage) return
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !window.matchMedia('(pointer: fine)').matches
+    ) {
+      return
+    }
+    const rect = stage.getBoundingClientRect()
+    const x = ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2
+    const y = ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2
+    stage.style.setProperty('--mc-mx', x.toFixed(3))
+    stage.style.setProperty('--mc-my', y.toFixed(3))
+  }
+
+  function handleStageMouseLeave() {
+    const stage = stageRef.current
+    if (!stage) return
+    stage.style.setProperty('--mc-mx', '0')
+    stage.style.setProperty('--mc-my', '0')
+  }
+
   return (
-    <div className="mc-page">
+    <div ref={pageRef} className="mc-page">
       <a
         href="#conteudo-principal"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-sm focus:border focus:border-blue focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-blue focus:shadow-md"
@@ -235,10 +360,10 @@ export function Masterclass() {
         Ir para o conteúdo principal
       </a>
 
-      <MasterclassHeader />
+      <MasterclassHeader progress={scrollProgress} />
 
       <main id="conteudo-principal">
-        <section id="topo" className="mc-hero" aria-labelledby="mc-hero-title">
+        <section ref={heroRef} id="topo" className="mc-hero" aria-labelledby="mc-hero-title">
           <svg
             className="mc-hero-bg-arcs"
             viewBox="0 0 1440 620"
@@ -275,7 +400,12 @@ export function Masterclass() {
                 </div>
               </div>
 
-              <div className="mc-hero-stage">
+              <div
+                ref={stageRef}
+                className="mc-hero-stage"
+                onMouseMove={handleStageMouseMove}
+                onMouseLeave={handleStageMouseLeave}
+              >
                 <div className="mc-hero-figure">
                   <div className="mc-hero-halo" aria-hidden="true" />
                   <div className="mc-hero-circle" aria-hidden="true" />
@@ -321,7 +451,7 @@ export function Masterclass() {
         <section id="sobre-a-aula" className="mc-explore" aria-labelledby="sobre-a-aula-title">
           <div className="container-site">
             <div className="mc-explore-grid">
-              <div className="mc-explore-intro-col">
+              <div className="mc-explore-intro-col" data-mc-reveal="left">
                 <p className="mc-kicker">
                   <span className="mc-kicker-num">01 /</span> A masterclass
                 </p>
@@ -339,7 +469,12 @@ export function Masterclass() {
               <div>
                 <ul className="mc-topics-list">
                   {explorationTopics.map((topic, index) => (
-                    <li key={topic} className="mc-topic-row">
+                    <li
+                      key={topic}
+                      className="mc-topic-row"
+                      data-mc-reveal="up"
+                      style={delayStyle(index * 110)}
+                    >
                       <span className="mc-topic-num" aria-hidden="true">
                         {String(index + 1).padStart(2, '0')}
                       </span>
@@ -348,7 +483,7 @@ export function Masterclass() {
                   ))}
                 </ul>
 
-                <div className="mc-audience-note">
+                <div className="mc-audience-note" data-mc-reveal="scale" style={delayStyle(160)}>
                   <p>
                     A aula foi pensada para quem atua em Comunicação Corporativa, Relações Públicas,
                     reputação, marca, assessoria e comunicação de liderança, e para gestores que
@@ -368,7 +503,7 @@ export function Masterclass() {
 
         <section id="palestrante" className="mc-speaker" aria-labelledby="palestrante-title">
           <div className="container-site">
-            <div className="mc-speaker-card">
+            <div className="mc-speaker-card" data-mc-reveal="up">
               <div className="mc-speaker-quarter" aria-hidden="true" />
               <svg
                 className="mc-speaker-arcs"
@@ -392,7 +527,11 @@ export function Masterclass() {
               </svg>
 
               <div className="mc-speaker-grid">
-                <div className="mc-speaker-portrait-col">
+                <div
+                  className="mc-speaker-portrait-col"
+                  data-mc-reveal="scale"
+                  style={delayStyle(120)}
+                >
                   <div className="mc-speaker-portrait">
                     <img
                       src={renataBinottoCutout}
@@ -400,11 +539,12 @@ export function Masterclass() {
                       loading="lazy"
                       decoding="async"
                     />
+                    <span className="mc-photo-sheen" aria-hidden="true" />
                   </div>
                   <p className="mc-speaker-caption">Renata Binotto · GESTCORP · Turma 2000</p>
                 </div>
 
-                <div className="mc-speaker-bio">
+                <div className="mc-speaker-bio" data-mc-reveal="right" style={delayStyle(180)}>
                   <p className="mc-kicker mc-kicker--light">
                     <span className="mc-kicker-num">02 /</span> Palestrante
                   </p>
@@ -425,8 +565,8 @@ export function Masterclass() {
 
         <section id="gestcorp" className="mc-gestcorp" aria-labelledby="gestcorp-title">
           <div className="container-site">
-            <div className="mc-gestcorp-card">
-              <div className="mc-gestcorp-copy">
+            <div className="mc-gestcorp-card" data-mc-reveal="up">
+              <div className="mc-gestcorp-copy" data-mc-reveal="left" style={delayStyle(100)}>
                 <p className="mc-kicker">
                   <span className="mc-kicker-num">03 /</span> Especialização
                 </p>
@@ -439,20 +579,21 @@ export function Masterclass() {
                   começa em 2027, com aulas 100% presenciais no campus Butantã.
                 </p>
                 <div className="mt-7">
-                  <a href="/" className="mc-btn mc-btn--outline">
+                  <a href="/" className="mc-btn mc-btn--outline-blue">
                     Conheça a especialização
                     <Icon icon={ArrowRight} size={17} strokeWidth={2.2} />
                   </a>
                 </div>
               </div>
 
-              <div className="mc-gestcorp-media">
+              <div className="mc-gestcorp-media" data-mc-reveal="photo" style={delayStyle(140)}>
                 <img
-                  src={banners.uspEca}
-                  alt="Campus da ECA-USP na Cidade Universitária"
+                  src={banners.experiencia}
+                  alt="Estudantes no campus da ECA-USP na Cidade Universitária"
                   loading="lazy"
                   decoding="async"
                 />
+                <span className="mc-photo-sheen" aria-hidden="true" />
                 <svg
                   className="mc-gestcorp-curve"
                   viewBox="0 0 112 360"
@@ -460,10 +601,11 @@ export function Masterclass() {
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
-                  <path d="M0 0 H76 C22 108 22 252 76 360 H0 Z" fill="#fdf4ed" />
+                  <path d="M0 0 H76 C22 108 22 252 76 360 H0 Z" fill="#eef3fb" />
                   <path
                     d="M76 0 C22 108 22 252 76 360"
-                    stroke="#f66403"
+                    stroke="#0860f6"
+                    strokeOpacity="0.45"
                     strokeWidth="2"
                   />
                 </svg>
@@ -475,7 +617,7 @@ export function Masterclass() {
         <section id="inscricao" className="mc-register" aria-labelledby="mc-inscricao-title">
           <div className="container-site">
             <div className="mc-register-grid">
-              <div className="mc-register-aside">
+              <div className="mc-register-aside" data-mc-reveal="left">
                 <p className="mc-kicker">
                   <span className="mc-kicker-num">04 /</span> Inscrição gratuita
                 </p>
@@ -488,8 +630,13 @@ export function Masterclass() {
                 </p>
 
                 <dl className="mc-register-summary">
-                  {eventFacts.map((item) => (
-                    <div key={item.label} className="mc-register-summary-row">
+                  {eventFacts.map((item, index) => (
+                    <div
+                      key={item.label}
+                      className="mc-register-summary-row"
+                      data-mc-reveal="up"
+                      style={delayStyle(index * 60)}
+                    >
                       <dt>{item.label}</dt>
                       <dd>{item.value}</dd>
                     </div>
@@ -497,7 +644,7 @@ export function Masterclass() {
                 </dl>
               </div>
 
-              <div className="mc-register-panel">
+              <div className="mc-register-panel" data-mc-reveal="right" style={delayStyle(120)}>
                 <MasterclassForm />
               </div>
             </div>
@@ -505,20 +652,103 @@ export function Masterclass() {
         </section>
       </main>
 
-      <footer className="mc-footer">
-        <div className="container-site mc-footer-inner">
-          <div className="mc-footer-logos">
-            <Logo gestcorp />
-            <Logo eca light />
+      <footer className="mc-footer" data-mc-reveal="up">
+        <div className="container-site">
+          <div className="mc-footer-grid">
+            <div>
+              <div className="mc-footer-logos">
+                <Logo gestcorp />
+                <Logo eca light />
+              </div>
+              <p className="mc-footer-title">{contact.identification}</p>
+              <p className="mc-footer-sub">{contact.department}</p>
+            </div>
+
+            <div>
+              <h2 className="mc-footer-heading">Masterclass</h2>
+              <ul className="mc-footer-nav">
+                {mcNavItems.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href}>{item.label}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href="/">Conheça a especialização</a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="mc-footer-heading">Contato e campus</h2>
+              <address className="mc-footer-address">
+                <span className="mc-footer-address-row">
+                  <Icon icon={MapPin} size={16} strokeWidth={1.75} />
+                  <span>{contact.address}</span>
+                </span>
+                <span className="mc-footer-address-row">
+                  <Icon icon={Mail} size={16} strokeWidth={1.75} />
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </span>
+              </address>
+
+              <div className="mc-footer-socials">
+                {contact.social.linkedin && (
+                  <a
+                    href={contact.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="mc-footer-social-btn"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect width="4" height="12" x="2" y="9" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  </a>
+                )}
+                {contact.social.instagram && (
+                  <a
+                    href={contact.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="mc-footer-social-btn"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  </a>
+                )}
+                {contact.social.facebook && (
+                  <a
+                    href={contact.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="mc-footer-social-btn"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
 
-          <div className="mc-footer-info">
-            <p className="mc-footer-title">{contact.identification}</p>
-            <p className="mc-footer-sub">{contact.department}</p>
-            <div className="mc-footer-links">
-              <a href="/">Conheça a especialização</a>
+          <div className="mc-footer-bottom">
+            <div className="mc-footer-bottom-brand">
+              <img src={logoEcaUsp2017} alt="Logo ECA-USP" />
+              <span>Escola de Comunicações e Artes · Universidade de São Paulo</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-5">
+              <a href={contact.ecaUrl} target="_blank" rel="noopener noreferrer">
+                ECA-USP
+              </a>
               <a href={contact.privacyPolicyUrl}>Política de privacidade</a>
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </div>
           </div>
         </div>
